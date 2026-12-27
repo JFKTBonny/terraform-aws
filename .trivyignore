@@ -1,0 +1,23 @@
+# Accepted findings, with the reason. Review them before using this for real.
+
+# Servers and tasks may open any outbound connection: they need package
+# repositories, image registries and AWS APIs.
+AWS-0104
+
+# Public load balancers are the point of the web examples.
+AWS-0053
+
+# Plain HTTP until you own a domain. The alb module supports enable_https, and
+# live/prod takes certificate_arn: set it before serving real users.
+AWS-0054
+
+# No WAF on the demo static site (about 5 USD/month plus rules).
+AWS-0011
+
+# EKS always encrypts Kubernetes secrets with an AWS-owned key. Your own KMS key
+# adds control over access and auditing, not the encryption itself.
+AWS-0039
+
+# The EKS example opens the API to one IP address so that kubectl works from your
+# computer. The eks module itself keeps it private unless you list networks.
+AWS-0040

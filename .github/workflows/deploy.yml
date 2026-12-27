@@ -1,0 +1,48 @@
+# Deploys live/ from the Actions tab. Setup: docs/ci.md
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [dev, prod]
+        required: true
+      apply:
+        description: Apply after planning (otherwise only plan)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # lets the job request an OIDC token for AWS
+
+# Never run two deployments of the same environment at once.
+concurrency:
+  group: deploy-${{ inputs.environment }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      TARGET: ${{ inputs.environment }}
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - run: make live-plan ENV="$TARGET"
+
+      - if: inputs.apply
+        run: make live-apply ENV="$TARGET"

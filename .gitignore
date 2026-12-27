@@ -1,0 +1,21 @@
+# Terraform working files
+**/.terraform/
+.cache/
+.build/
+*.tfplan
+crash*.log
+
+# State can contain secrets
+*.tfstate
+*.tfstate.*
+
+# Personal values. Commit *.tfvars.example instead.
+*.tfvars
+*.tfvars.json
+override.tf
+*_override.tf
+
+# .terraform.lock.hcl is NOT ignored on purpose: commit it to pin providers.
+
+__pycache__/
+.DS_Store

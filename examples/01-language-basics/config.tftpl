@@ -1,0 +1,7 @@
+%{ for name, svc in services ~}
+[${name}]
+port = ${svc.port}
+%{ if svc.public ~}
+expose = true
+%{ endif ~}
+%{ endfor ~}

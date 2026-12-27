@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars, which Terraform loads automatically.
+environment = "prod"
+app_version = "1.1.0"
+
+extra_tags = {
+  Team = "platform"
+}
