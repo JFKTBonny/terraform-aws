@@ -56,6 +56,30 @@ live/        dev and prod: the same stack with different sizes, remote state
 bootstrap/   once per account: state bucket, budget alert, GitHub access
 tests/mocks/ the fake AWS used by the tests
 docs/        cheatsheet, state, conventions, Kubernetes, CI
+
+aws-terraform-modules-usage-examples/   the community modules from the Terraform Registry
+```
+
+## Using the Terraform Registry modules
+
+The examples above use this repository's own modules. To use the popular
+community ones (`terraform-aws-modules`) instead, see
+[aws-terraform-modules-usage-examples](aws-terraform-modules-usage-examples/README.md):
+15 configurations covering VPC, EC2, S3, IAM, RDS, Lambda, ECS, EKS and more, with
+costs.
+
+`make plan`, `make apply` and `make check` don't cover that directory. Run Terraform
+in it directly:
+
+```sh
+terraform -chdir=aws-terraform-modules-usage-examples/s3-bucket init
+terraform -chdir=aws-terraform-modules-usage-examples/s3-bucket plan
+```
+
+and test it without an AWS account:
+
+```sh
+./scripts/check.sh aws-terraform-modules-usage-examples/*/
 ```
 
 ## Running dev and prod
@@ -86,7 +110,7 @@ Prod is protected from deletion. To remove it on purpose, set
 
 ## What the tests do and don't prove
 
-`make check` runs every configuration through the real AWS provider's validation
-and a simulated apply. That catches wrong arguments, broken references and logic
+`make check` runs every configuration in `bootstrap`, `examples` and `live` through
+the real AWS provider's validation and a simulated apply. That catches wrong arguments, broken references and logic
 errors. It can't catch what only AWS knows: quotas, missing permissions, names
 already taken, or whether a server boots properly. For that, run `make apply`.
